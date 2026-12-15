@@ -25,4 +25,4 @@ Automatizaciones en español, listas para importar en n8n. Sin dependencias prop
 
 MIT. Usalos, cambialos y vendé lo que construyas arriba.
 
-Kit completo (40 flujos + instructivo): https://charbone.gumroad.com/l/djcyxk
+Pack completo (12 flujos + 12 prompts + guías): https://charbone.gumroad.com/l/djcyxk
