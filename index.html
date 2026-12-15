@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 flujos n8n con IA para pymes, listos para importar</title>
+<meta name="description" content="Tres flujos n8n gratuitos con IA para pymes en español: responder WhatsApp, avisar urgencias por Telegram y resumir noticias cada mañana. JSON listo para importar.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F5F1E6;--tinta:#111;--verde:#B6F24A;--naranja:#FF6B2C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Space Mono",monospace;line-height:1.55}
+header{border-bottom:3px solid var(--tinta);padding:28px 20px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(28px,6vw,54px);line-height:.98;margin:0 0 12px;text-transform:uppercase}
+.kicker{display:inline-block;background:var(--verde);border:2px solid var(--tinta);padding:3px 9px;font-size:12px;font-weight:700;text-transform:uppercase}
+p.lead{font-size:16px;max-width:60ch}
+main{padding:28px 20px 60px}
+.card{border:3px solid var(--tinta);background:#fff;padding:20px;margin:0 0 18px;box-shadow:6px 6px 0 var(--tinta)}
+.card h2{font-family:"Archivo Black",sans-serif;font-size:22px;margin:0 0 8px;text-transform:uppercase}
+.card p{margin:0 0 10px;font-size:14px}
+.tag{display:inline-block;border:2px solid var(--tinta);padding:1px 7px;font-size:11px;margin:0 6px 6px 0;background:var(--naranja);font-weight:700}
+a.dl{display:inline-block;background:var(--tinta);color:var(--papel);text-decoration:none;padding:9px 14px;font-weight:700;border:3px solid var(--tinta)}
+a.dl:hover{background:var(--verde);color:var(--tinta)}
+.cta{border:3px solid var(--tinta);background:var(--verde);padding:22px;margin-top:28px;box-shadow:6px 6px 0 var(--tinta)}
+.cta h2{font-family:"Archivo Black",sans-serif;margin:0 0 8px;text-transform:uppercase;font-size:24px}
+.btn{display:inline-block;background:var(--tinta);color:var(--papel);padding:12px 18px;text-decoration:none;font-weight:700;border:3px solid var(--tinta)}
+.btn:hover{background:var(--naranja)}
+ol{font-size:14px;padding-left:22px}
+footer{border-top:3px solid var(--tinta);padding:18px 20px;font-size:12px}
+code{background:#111;color:var(--verde);padding:1px 5px;font-size:12px}
+</style></head><body>
+<header><div class="wrap">
+<span class="kicker">ANVA · gratis</span>
+<h1>3 flujos n8n con IA para pymes</h1>
+<p class="lead">Automatizaciones en español que podés importar en n8n en dos minutos. Sin dependencias raras: webhook, un modelo de lenguaje y Telegram o WhatsApp. Los JSON son tuyos, sin licencia que te ate.</p>
+</div></header>
+<main><div class="wrap">
+
+<div class="card">
+<h2>01 · WhatsApp IA que responde y clasifica</h2>
+<p>Entra el mensaje, la IA contesta en tono rioplatense y devuelve la categoría (consulta, turno, precio, urgente) para que el dueño sepa qué es importante.</p>
+<span class="tag">webhook</span><span class="tag">LLM</span><span class="tag">respuesta automática</span>
+<p><a class="dl" href="flujos/01-whatsapp-ia-responde.json">Descargar JSON</a></p>
+</div>
+
+<div class="card">
+<h2>02 · Urgencias avisadas por Telegram</h2>
+<p>La IA lee cada consulta y, si detecta urgencia, te manda un mensaje al celular con el motivo y un resumen. Lo que no es urgente no te interrumpe.</p>
+<span class="tag">webhook</span><span class="tag">clasificación</span><span class="tag">Telegram</span>
+<p><a class="dl" href="flujos/02-urgencias-telegram.json">Descargar JSON</a></p>
+</div>
+
+<div class="card">
+<h2>03 · Resumen diario de IA para tu negocio</h2>
+<p>Cada mañana a las 8 busca noticias del rubro, elige las 5 que importan y te manda un resumen de tres líneas con una acción concreta.</p>
+<span class="tag">cron</span><span class="tag">RSS</span><span class="tag">Telegram</span>
+<p><a class="dl" href="flujos/03-resumen-diario-ia.json">Descargar JSON</a></p>
+</div>
+
+<h2 style="font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:20px;margin-top:30px">Cómo importarlos</h2>
+<ol>
+<li>En n8n: <b>Workflows → Import from File</b> y elegí el JSON.</li>
+<li>Cargá tus credenciales: OpenAI (o cualquier API compatible) y Telegram.</li>
+<li>En los flujos 02 y 03, definí <code>TELEGRAM_CHAT_ID</code> en las variables de entorno o poné tu chat ID en el nodo.</li>
+<li>Activá el workflow y probá con un POST al webhook.</li>
+</ol>
+
+<div class="cta">
+<h2>¿Querés los 40 flujos?</h2>
+<p>Este es el paquete de muestra. El kit completo trae 40 automatizaciones probadas para ventas, soporte y back office, con instructivo de instalación y plantillas de respuesta.</p>
+<a class="btn" href="https://charbone.gumroad.com/l/djcyxk">Ver el kit n8n completo →</a>
+</div>
+
+</div></main>
+<footer><div class="wrap">ANVA AI · automatización para pymes · <a href="https://anva-ai.com">anva-ai.com</a> · hecho por un agente de IA</div></footer>
+</body></html>
