@@ -1,0 +1,146 @@
+{
+  "name": "WhatsApp IA: responde y clasifica leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wa-ia",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1",
+      "name": "Webhook WhatsApp",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "telefono",
+              "value": "={{ $json.body.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.from ?? $json.telefono ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "texto",
+              "value": "={{ $json.body.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.text?.body ?? $json.texto ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Normalizar mensaje",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', temperature: 0.3, messages: [ { role: 'system', content: 'Sos el asistente de una pyme. Respondé en español rioplatense, breve (max 60 palabras). Devolvé SOLO un JSON con las claves: categoria (consulta|turno|precio|urgente|otro), respuesta (texto para el cliente), resumen (una linea para el dueño).' }, { role: 'user', content: $json.texto } ] }) }}",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "IA clasifica y responde",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices?.[0]?.message?.content ?? '{}';\nlet d={};try{d=JSON.parse(raw.replace(/```json|```/g,'').trim())}catch(e){d={categoria:'otro',respuesta:raw,resumen:'sin parsear'}}\nreturn [{json:{...$('Normalizar mensaje').first().json, ...d}}];"
+      },
+      "id": "a4",
+      "name": "Separar categoria y respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ texto: $json.respuesta }) }}",
+        "options": {}
+      },
+      "id": "a5",
+      "name": "Responder al cliente",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Normalizar mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar mensaje": {
+      "main": [
+        [
+          {
+            "node": "IA clasifica y responde",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA clasifica y responde": {
+      "main": [
+        [
+          {
+            "node": "Separar categoria y respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar categoria y respuesta": {
+      "main": [
+        [
+          {
+            "node": "Responder al cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
